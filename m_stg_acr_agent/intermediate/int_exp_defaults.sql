@@ -1,0 +1,95 @@
+/*
+* SQLMesh Model: exp_defaults Transformation
+* Informatica Expression: exp_defaults
+* Original XML: m_stg_acr_agent
+*/
+
+MODEL (
+name: intermediate.int_exp_defaults,
+kind: VIEW,
+description: "Transformation logic - replaces Informatica exp_defaults",
+owner: "data_engineering",
+tags: ["intermediate", "transformations"],
+meta: {
+informatica_transformation: "exp_defaults",
+transformation_type: "Expression"
+}
+);
+
+SELECT
+err_AGT_ID,
+AGT_ID,
+OFF_NAME_ID,
+SALE_STS,
+AGT_MTH,
+AGT_TP_ID,
+AGT_REGION_ID,
+AGT_AREA_ID,
+AGT_DISTRICT_ID,
+AGT_X_REF_ID,
+VAT_NUM,
+VAT_MTH,
+INV_MTH_1,
+INV_STOP_DT_1,
+INV_MTH_2,
+INV_STOP_DT_2,
+DEPT_ID,
+TOWN_ID,
+COM_BY,
+CUR_CD_ID,
+LDG_ELMT1,
+LDG_ELMT2,
+LDG_ELMT3,
+LINE_DESC,
+EXT_REF_4,
+LOGO,
+PRT_ST,
+PRT_END,
+PG_END,
+QUEUE_DAYS,
+INV_EXTR,
+DSPCH_MTH,
+LINE_QLTY,
+CREDIT_STS,
+EXT_REF,
+AGT_COM_GP_ID,
+COLT_DEF_MTH,
+CSTM_CD_ID,
+CSTM_REG_CD_ID,
+CSTM_AREA_CD_ID,
+DEP_BY,
+PRE_BK_MTH,
+WEB_USER_MTH,
+PWD,
+SLIP_PART,
+SHOP_NO,
+LPAD(SHOP_NO, 4, 0) AS o_SHOP_NO,
+COM_MTH,
+AGT_WEB_PF_ID,
+TRAVI_IDENT,
+CMIR_NO,
+SALES_GP_CD_ID,
+CTL_CD_ID,
+VCH_DEF,
+OUT_QUEUE_CD_ID,
+IN_QUEUE_CD_ID,
+TOUR_ONLINE_ID,
+UAT_AGENT,
+DOX_CTL_MTH,
+EXT_FLT_ACCESS,
+TEST_SYS_SRC,
+COM_DUE_TP,
+AMD_DT_TM,
+EXPORT_DT_TM,
+DEF_MKT_ID,
+$$TABLE_NAME AS o_TABLE_NAME,
+'' AS o_DEFAULT_VALUE,
+NULL AS o_DEFAULT_DATES,
+'R' AS o_LOAD_TYPE,
+AGT_TIME_ZONE,
+
+-- Audit trail
+processed_at,
+source_model
+
+FROM {{ ref('staging.stg_sq_ar_agent') }};
